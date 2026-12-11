@@ -62,6 +62,11 @@ em { color: var(--accent); font-style: italic; }
 .profile-icon svg[viewBox="0 0 448 512"] { width: 15px; height: 15px; }
 .profile-mono { font-size: .82rem; font-weight: 700; letter-spacing: .01em; line-height: 1; }
 .profile-mono sup { font-size: .62em; vertical-align: .5em; margin-left: 1px; }
+/* MathSciNet dot-arc logo (same mark as the Gmail signature icon): brand colours at rest, the icon colour on hover / dark backgrounds */
+.profile-icon svg.mr-logo { width: 28px; height: 28px; transform: translateX(1px); } /* ~70% of the circle like the signature; nudged right because the dots sit on the left */
+.mr-logo .mr-b { fill: #0155b8; } .mr-logo .mr-o { fill: #ee7421; } .mr-logo .mr-g { fill: #97a4af; }
+.mr-logo g { transition: fill .2s ease; }
+.profile-icon:hover .mr-logo g, .profile-icon:focus-visible .mr-logo g, .site-footer .mr-logo g, [data-theme="dark"] .mr-logo g { fill: currentColor; }
 .profile-icon:hover, .profile-icon:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); outline: none; }
 .profile-icon::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); padding: 5px 10px; border-radius: 4px; background: var(--navy); color: #fff; font-size: .74rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
 .profile-icon::before { content: ''; position: absolute; top: -10px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--navy); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
