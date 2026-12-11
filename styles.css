@@ -90,10 +90,10 @@ em { color: var(--accent); font-style: italic; }
 .stat-item strong { font-family: var(--serif); font-weight: 400; color: var(--c); font-size: 1.5rem; line-height: 1; }
 .stat-label { color: var(--ink); opacity: .75; font-size: .66rem; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
 /* colour per statistic and per news type: teal = position, blue = papers, purple = themes / Ph.D., orange = talks / visits */
-.stat-item[data-c="teal"], .news-item[data-kind="job"] { --c: var(--k-teal); --t: var(--k-teal-t); }
-.stat-item[data-c="blue"], .news-item[data-kind="paper"] { --c: var(--k-blue); --t: var(--k-blue-t); }
-.stat-item[data-c="purple"], .news-item[data-kind="degree"] { --c: var(--k-purple); --t: var(--k-purple-t); }
-.stat-item[data-c="orange"], .news-item[data-kind="visit"], .upcoming-item { --c: var(--k-orange); --t: var(--k-orange-t); }
+.stat-item[data-c="teal"], .interest-list li[data-c="teal"], .news-item[data-kind="job"] { --c: var(--k-teal); --t: var(--k-teal-t); }
+.stat-item[data-c="blue"], .interest-list li[data-c="blue"], .news-item[data-kind="paper"] { --c: var(--k-blue); --t: var(--k-blue-t); }
+.stat-item[data-c="purple"], .interest-list li[data-c="purple"], .news-item[data-kind="degree"] { --c: var(--k-purple); --t: var(--k-purple-t); }
+.stat-item[data-c="orange"], .interest-list li[data-c="orange"], .news-item[data-kind="visit"], .upcoming-item { --c: var(--k-orange); --t: var(--k-orange-t); }
 .news-strip { margin-top: 16px; margin-bottom: 56px; display: grid; gap: 20px; }
 .upcoming-list { list-style: none; margin: 0; padding: 0; }
 .upcoming-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 22px; border-bottom: 1px dashed #e3e6e8; }
@@ -182,10 +182,12 @@ em { color: var(--accent); font-style: italic; }
 .intro-body .intro-text { max-width: none; margin: 0; font-size: clamp(1rem, 1.35vw, 1.1rem); }
 .interest-card { grid-area: card; }
 .bio-card { grid-area: bio; } /* short third-person bio for talk announcements, full width under About me + Research interests */
-.copy-bio { margin-left: auto; padding: 5px 12px; border: 1px solid rgba(15,111,104,.28); border-radius: 7px; background: #fff; color: var(--accent); font: inherit; font-size: .76rem; font-weight: 600; letter-spacing: 0; text-transform: none; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.copy-bio { flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-left: auto; padding: 5px 12px; border: 1px solid rgba(15,111,104,.28); border-radius: 7px; background: #fff; color: var(--accent); font: inherit; font-size: .76rem; font-weight: 600; letter-spacing: 0; text-transform: none; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; } /* nowrap: on phones it used to break into "Copy / bio" */
+.copy-bio::before { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .copy-bio:hover, .copy-bio:focus-visible, .copy-bio.is-done { border-color: var(--accent); background: var(--accent); color: #fff; outline: none; }
-.bio-text { margin: 0; padding: 18px 28px 22px; color: var(--muted); font-size: 1rem; line-height: 1.75; }
-@media (max-width: 760px) { .bio-text { padding: 16px 20px 20px; font-size: .95rem; } }
+.bio-text { position: relative; margin: 18px 22px 22px; padding: 16px 24px 16px 62px; border-radius: 8px; background: var(--k-teal-t); color: var(--ink); font-size: 1rem; line-height: 1.75; } /* quote box: the bio reads as something to quote in a talk announcement */
+.bio-text::before { content: "\201C"; position: absolute; left: 18px; top: 8px; font-family: var(--serif); font-size: 3.8rem; line-height: 1; color: var(--accent); opacity: .5; }
+@media (max-width: 760px) { .bio-text { margin: 14px 14px 16px; padding: 46px 18px 16px; font-size: .95rem; } .bio-text::before { left: 16px; top: 4px; } } /* phones: the quote mark sits above the text */
 .figure-card { margin: 10px 0 0; }
 .figure-a { grid-area: fig-a; }
 .figure-b { grid-area: fig-b; }
@@ -205,13 +207,19 @@ em { color: var(--accent); font-style: italic; }
 .featured-dots button { width: 10px; height: 10px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: transparent; cursor: pointer; transition: background .2s ease; }
 .featured-dots button[aria-current="true"] { background: var(--accent); }
 @media (max-width: 760px) { .featured-viewport { padding: 14px 14px 0; } .featured-btn { display: none; } } /* phones swipe; the dots still work */
+@media (min-width: 941px) { .featured-viewport { padding: 18px 22px 22px; } .featured-track { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; overflow: visible; } .featured-slide img { max-width: none; transition: box-shadow .2s ease, transform .2s ease; } .featured-slide:hover img, .featured-slide:focus-visible img { transform: translateY(-2px); } .featured-btn, .featured-dots { display: none; } } /* wide screens: both papers side by side, no carousel; below 941px the swipe carousel stays */
 .figure-card picture { display: block; }
 .figure-card img { display: block; width: 100%; height: auto; padding: 10px 0 2px; box-sizing: border-box; background: #fff; }
 .figure-note { margin: 0; padding: 0 22px 16px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.fig-link { color: var(--accent); font-weight: 600; } /* (ACHA, 2025 ↗) opens the paper the figure comes from */
+.fig-link:hover, .fig-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .interest-list { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; }
-.interest-list li { display: flex; align-items: center; padding: 15px 22px; border-bottom: 1px dashed #e3e6e8; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.4; transition: background .2s ease, box-shadow .2s ease, padding-left .2s ease; }
+.interest-list li { display: flex; align-items: center; padding: 9px 22px; border-bottom: 1px dashed #e3e6e8; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.4; transition: background .2s ease, box-shadow .2s ease, padding-left .2s ease; }
 .interest-list li:last-child { border-bottom: 0; }
-.interest-list li:hover { background: #fafbfc; box-shadow: inset 3px 0 0 var(--accent); }
+.interest-list li:hover { background: #fafbfc; box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+.int-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: 14px; border-radius: 50%; background: var(--t); color: var(--c); } /* each research interest has its own icon and colour, like the stat tiles */
+.int-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.int-ico svg .f { fill: currentColor; stroke: none; }
 .muted { font-size: .95rem; line-height: 1.7; }
 .section-kicker { margin-bottom: 0; }
 .section { padding-top: 120px; padding-bottom: 120px; }
@@ -325,6 +333,7 @@ a.pub-venue:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cv-item:hover { background: #fafbfc; box-shadow: inset 3px 0 0 var(--accent); }
 @media (hover: hover) { .cv-list:not(.cv-timeline) > .cv-item:hover, .interest-list li:hover { padding-left: 13px; } } /* on hover the row slides a little left toward its teal line, like the IIT Indore lab profile lists; the date badge stays put; not on the Experience timeline (fixed dots) or touch screens */
 .cv-list:not(.cv-timeline) > .cv-item.is-active, .interest-list li.is-active { padding-left: 13px; background: #fafbfc; box-shadow: inset 3px 0 0 var(--accent); } /* touch screens: a tap (script.js) gives the row the same slide, teal line and orange date as the mouse hover */
+.interest-list li.is-active { box-shadow: inset 3px 0 0 var(--c, var(--accent)); } /* research interests: the line takes the row colour */
 .cv-title { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .cv-meta { margin: 4px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
 .date-badge { flex: none; padding: 3px 10px; border-radius: 999px; background: #e1f1ee; color: var(--accent); font-size: .75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
@@ -505,6 +514,7 @@ a.pub-venue:hover { text-decoration: underline; text-underline-offset: 3px; }
 [data-theme="dark"] .lightbox-btn { color: #112b3a; }
 [data-theme="dark"] .lightbox-btn:hover, [data-theme="dark"] .lightbox-btn:focus-visible { color: #0f6f68; }
 [data-theme="dark"] .copy-bio { background: var(--card); border-color: rgba(116,211,198,.35); }
+[data-theme="dark"] .bio-text { background: rgba(116,211,198,.08); }
 [data-theme="dark"] .copy-bio:hover, [data-theme="dark"] .copy-bio:focus-visible, [data-theme="dark"] .copy-bio.is-done { background: var(--accent); color: #0e2a27; }
 [data-theme="dark"] .card-contacts { border-top-color: var(--line); }
 [data-theme="dark"] .rank-badge { background: rgba(246,169,111,.12); box-shadow: inset 0 0 0 1px rgba(246,169,111,.35); color: #f6a96f; }
