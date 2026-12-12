@@ -356,6 +356,25 @@ a.pub-venue:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .cv-timeline .cv-item:hover .cv-tl-logo { opacity: 1; transform: none; } }
 @media (min-width: 761px) and (max-width: 975px) { .cv-item { flex-direction: column; gap: 6px; } .date-badge { order: -1; } .cv-timeline .cv-item::before { top: 23px; } .cv-timeline .cv-item::after { top: 29px; } .cv-tl-logo { top: 11px; } .cv-icon-item { grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; } .cv-logo-item { grid-template-columns: 44px minmax(0, 1fr); } .cv-icon-item .cv-icon { grid-row: 1 / span 2; } .cv-icon-item .date-badge, .cv-icon-item .rank-badge { grid-column: 2; grid-row: 1; justify-self: start; } .cv-icon-item > div { grid-column: 2; grid-row: 2; } } /* narrow tablets: the date sits above the title */
 @media (max-width: 479px) { .cv-list > .cv-item { row-gap: 0; } .cv-list > .cv-item:not(.cv-icon-item) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: start; } .cv-list > .cv-item > div { display: contents; } .cv-list > .cv-item:not(.cv-icon-item) .cv-meta { grid-column: 1 / -1; } .cv-list > .cv-item .date-badge, .cv-list > .cv-item .rank-badge { grid-row: 1; grid-column: -2; justify-self: end; margin-top: 1px; } .cv-icon-item { column-gap: 12px; } .cv-icon-item .cv-icon { grid-column: 1; grid-row: 1 / span 2; } .cv-icon-item .cv-title { grid-column: 2; grid-row: 1; } .cv-icon-item .cv-meta { grid-column: 2 / -1; grid-row: 2; } } /* phones: the date stays to the right of the title, like the IIT Indore lab profiles; the second line runs under both */
+/* Teaching (07): summary tiles, institute logos in the card headings, and one colour + icon per course with role tags in place of a sentence */
+.teach-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.teach-stats .stat-item:hover { transform: none; box-shadow: none; } /* not links, so no lift */
+.teach-logo { flex: none; width: 32px; height: 32px; padding: 2px; box-sizing: border-box; border: 1px solid #e6e9eb; border-radius: 7px; background: #fff; object-fit: contain; }
+#teaching .info-card-title { padding-top: 11px; padding-bottom: 11px; }
+#teaching .cv-list > .cv-item { display: flex; flex-direction: row; justify-content: flex-start; gap: 14px; } /* icon + text side by side at every width (overrides the tablet column and phone grid rules) */
+#teaching .cv-list > .cv-item > div { display: block; flex: 1; min-width: 0; }
+#teaching .cv-item[data-c="teal"] { --c: var(--k-teal); --t: var(--k-teal-t); }
+#teaching .cv-item[data-c="blue"] { --c: var(--k-blue); --t: var(--k-blue-t); }
+#teaching .cv-item[data-c="purple"] { --c: var(--k-purple); --t: var(--k-purple-t); }
+#teaching .cv-item[data-c="orange"] { --c: var(--k-orange); --t: var(--k-orange-t); }
+#teaching .cv-item[data-c="rose"] { --c: var(--k-rose); --t: var(--k-rose-t); }
+#teaching .cv-item[data-c]:hover, #teaching .cv-item[data-c].is-active { box-shadow: inset 3px 0 0 var(--c); }
+.course-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--t); color: var(--c); }
+.course-ico svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.course-ico svg .f { fill: currentColor; stroke: none; }
+.course-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.course-tags li { padding: 2px 10px; border-radius: 999px; background: var(--t, var(--k-teal-t)); color: var(--c, var(--accent)); font-size: .74rem; font-weight: 600; line-height: 1.5; }
+@media (max-width: 760px) { .teach-stats { gap: 10px; } .teach-stats .stat-icon { display: none; } .teach-stats .stat-item { padding: 11px 12px; } }
 .institution-link { transition: color .2s ease; }
 .institution-link span { color: var(--accent); font-size: .75em; opacity: .55; transition: opacity .2s ease; }
 .institution-link:hover { color: var(--accent); }
@@ -532,7 +551,8 @@ a.pub-venue:hover { text-decoration: underline; text-underline-offset: 3px; }
 [data-theme="dark"] .pub-me { color: #86dccf; }
 [data-theme="dark"] .fp-grid li { --ring: rgba(116,211,198,.14); border-color: var(--card-line); }
 [data-theme="dark"] .fp-grid li:hover { border-color: rgba(116,211,198,.45); }
-[data-theme="dark"] .cv-logo { border-color: var(--card-line); } /* logos keep their white tiles */
+[data-theme="dark"] .cv-logo, [data-theme="dark"] .teach-logo { border-color: var(--card-line); } /* logos keep their white tiles */
+[data-theme="dark"] .teach-stats .stat-item[data-c]:hover { box-shadow: none; }
 [data-theme="dark"] .cv-timeline .cv-item::before { border-color: var(--card); }
 [data-theme="dark"] .cv-timeline .cv-item:hover::before { background: var(--card); }
 [data-theme="dark"] .cv-timeline .cv-item::after { background: #24403d; }
