@@ -63,8 +63,8 @@ em { color: var(--accent); font-style: italic; }
 .profile-mono { font-size: .82rem; font-weight: 700; letter-spacing: .01em; line-height: 1; }
 .profile-mono sup { font-size: .62em; vertical-align: .5em; margin-left: 1px; }
 /* MathSciNet dot-arc logo (same mark as the Gmail signature icon): brand colours at rest, the icon colour on hover / dark backgrounds */
-.profile-icon svg.mr-logo { width: 28px; height: 28px; transform: translateX(1px); } /* ~70% of the circle like the signature; nudged right because the dots sit on the left */
-.mr-logo .mr-b { fill: #0155b8; } .mr-logo .mr-o { fill: #ee7421; } .mr-logo .mr-g { fill: #97a4af; }
+.profile-icon svg.mr-logo { width: 32px; height: 16.5px; } /* full AMS logo (dots + letters), twice as wide as tall; 32px leaves a little air inside the circle */
+.mr-logo .mr-b { fill: #0155b8; } .mr-logo .mr-o { fill: #ee7421; } .mr-logo .mr-g { fill: #97a4af; } .mr-logo .mr-t { fill: #0b4797; }
 .mr-logo g { transition: fill .2s ease; }
 .profile-icon:hover .mr-logo g, .profile-icon:focus-visible .mr-logo g, .site-footer .mr-logo g, [data-theme="dark"] .mr-logo g { fill: currentColor; }
 .profile-icon:hover, .profile-icon:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); outline: none; }
@@ -543,7 +543,7 @@ a.pub-venue:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-footer .profile-icon .sl-name { display: inline; font-size: .8rem; font-weight: 600; }
 .site-footer .profile-icon::before, .site-footer .profile-icon::after { display: none; } /* the names replace the tooltips */
 .site-footer .profile-icon svg { width: 17px; height: 17px; }
-.site-footer .profile-icon svg.mr-logo { width: 22px; height: 22px; transform: none; }
+.site-footer .profile-icon svg.mr-logo { width: 35px; height: 18px; }
 .site-footer .profile-icon svg[viewBox="0 0 448 512"] { width: 14px; height: 14px; }
 .footer-bottom { align-items: center; flex-wrap: wrap; gap: 10px 12px; }
 .footer-bottom .footer-tag { margin-right: auto; padding-right: 12px; }
