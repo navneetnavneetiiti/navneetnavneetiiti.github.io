@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 .site-nav .nav-more-menu a { padding: 15px 22px; border-radius: 0; border-bottom: 1px solid #eef1f4; box-shadow: none; }
 .site-nav .nav-more-menu a:last-child { border-bottom: 0; }
 .site-nav .nav-more-menu a:hover, .site-nav .nav-more-menu a.is-active { background: #fff8f1; box-shadow: none; }
-.menu-toggle { display: none; background: none; border: 0; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; }
+.menu-toggle { display: none; background: none; border: 0; padding: 12px 10px; margin: -12px -10px; /* bigger tap area, same look */ font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; }
 .theme-toggle { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--navy); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
 .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
 .theme-toggle svg { width: 17px; height: 17px; }
@@ -103,9 +103,13 @@ em { color: var(--accent); font-style: italic; }
 .upcoming-days { font-family: var(--serif); font-size: 1.55rem; }
 .upcoming-year { color: var(--muted); font-size: .72rem; }
 .upcoming-title { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.upcoming-meta { margin: 4px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.upcoming-meta { margin: 4px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; text-wrap: balance; }
 .upcoming-link { white-space: nowrap; }
-@media (max-width: 760px) { .upcoming-item { grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; } .upcoming-link { grid-column: 2; justify-self: start; } }
+.upcoming-links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.upcoming-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; background: var(--c); color: #fff; font-size: .85rem; font-weight: 600; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease; } /* filled in the talk's orange: the one thing to tap after a talk */
+.upcoming-btn:hover, .upcoming-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(184,70,15,.22); outline: none; }
+[data-theme="dark"] .upcoming-btn { color: #17232e; }
+@media (max-width: 760px) { .upcoming-item { grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; } .upcoming-links { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 6px; } .upcoming-btn { padding: 11px 16px; } }
 .news-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .news-item { --c: var(--accent); --t: #e1f1ee; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 22px; border-bottom: 1px dashed #e3e6e8; } /* coloured icon, then a date + type line above the text */
 .news-ico { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--t); color: var(--c); }
@@ -203,9 +207,10 @@ em { color: var(--accent); font-style: italic; }
 .featured-prev { left: 16px; }
 .featured-next { right: 16px; }
 .featured-btn:hover, .featured-btn:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; outline: none; }
-.featured-dots { display: flex; justify-content: center; gap: 10px; padding: 14px 0 18px; }
+.featured-dots { display: flex; justify-content: center; gap: 14px; padding: 14px 0 18px; }
 .featured-dots button { width: 10px; height: 10px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: transparent; cursor: pointer; transition: background .2s ease; }
 .featured-dots button[aria-current="true"] { background: var(--accent); }
+.featured-dots button { position: relative; } .featured-dots button::after { content: ""; position: absolute; inset: -14px -8.5px; } /* bigger tap area, same look */
 @media (max-width: 760px) { .featured-viewport { padding: 14px 14px 0; } .featured-btn { display: none; } } /* phones swipe; the dots still work */
 @media (min-width: 941px) { .featured-viewport { padding: 18px 22px 22px; } .featured-track { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; overflow: visible; } .featured-slide img { max-width: none; transition: box-shadow .2s ease, transform .2s ease; } .featured-slide:hover img, .featured-slide:focus-visible img { transform: translateY(-2px); } .featured-btn, .featured-dots { display: none; } } /* wide screens: both papers side by side, no carousel; below 941px the swipe carousel stays */
 .figure-card picture { display: block; }
